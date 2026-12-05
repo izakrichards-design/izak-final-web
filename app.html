@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Water Polo Decision Lab | Izak</title>
+  <style>
+    :root{--navy:#102a3b;--teal:#087c88;--coral:#df7357;--sand:#f5f2e9;--muted:#63777c;font-family:Arial,sans-serif}
+    *{box-sizing:border-box}body{margin:0;color:var(--navy);background:var(--sand)}header,main{max-width:900px;margin:auto}header{padding:20px;display:flex;justify-content:space-between}a{color:inherit;font-size:13px}
+    main{padding:30px 20px}.intro{text-align:center}.tag{color:var(--teal);font-size:11px;letter-spacing:1px}h1,h2{font-family:Georgia,serif}h1{font-size:clamp(34px,6vw,52px)}.intro p:last-child{color:var(--muted)}
+    .game{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border:1px solid #d9e0db;border-radius:8px;background:white;box-shadow:0 15px 40px #102a3b18}.scene{padding:25px;background:#e4f1e9}.pool{height:190px;display:grid;place-items:center;margin:20px 0;border:8px solid white;background:repeating-linear-gradient(#168391 0 35px,#087c88 35px 38px)}.players{color:white;font-size:30px;letter-spacing:15px}.scene p,.hint,.feedback{color:var(--muted);font-size:13px;line-height:1.6}.choices{padding:25px}.score{display:flex;justify-content:space-between;color:var(--teal);font-weight:bold}.choices button{width:100%;margin:6px 0;padding:13px;border:1px solid #dce2dc;border-radius:4px;background:white;text-align:left;cursor:pointer}.choices button:hover:not(:disabled),button:focus-visible{outline:2px solid var(--teal)}button.correct{background:#e8f4e9}button.wrong{background:#fff0e9}.feedback{min-height:54px}.next,.reset{padding:12px 15px;border:0;background:var(--navy);color:white;cursor:pointer}.reset{margin-left:7px;background:#e6ebe7;color:var(--navy)}footer{text-align:center;color:var(--muted);font-size:11px}
+    @media(max-width:650px){.game{grid-template-columns:1fr}.scene{padding:20px}.choices{padding:20px}}
+  </style>
+</head>
+<body>
+  <header><a href="index.html">IZAK</a><a href="scratch.html">← Water polo project</a></header>
+  <main>
+    <section class="intro"><p class="tag">READ THE POOL. MAKE THE PLAY.</p><h1>Water Polo Decision Lab</h1><p>Four situations. Choose the strongest team play and build your score.</p></section>
+    <section class="game">
+      <div class="scene"><p class="tag" id="round"></p><div class="pool" aria-label="Simple pool diagram"><span class="players">○ &nbsp; ● &nbsp; ○<br><br>● &nbsp; 🏐 &nbsp; ●</span></div><h2 id="title"></h2><p id="description"></p></div>
+      <div class="choices"><p class="score">Score <span id="score">0</span> &nbsp; Best streak <span id="streak">0</span></p><h2>What’s your call?</h2><p class="hint">Read the defense and choose your best option.</p><div id="options"></div><p id="feedback" class="feedback" aria-live="polite"></p><button id="next" class="next" hidden>Next situation →</button><button id="reset" class="reset">Start over</button></div>
+    </section>
+    <footer><p>Original mini-game · Play for the team.</p></footer>
+  </main>
+  <script>
+    const plays=[
+      ["The keeper is leaning high.","A low corner is open and the defense is set.",["Shoot low to the open corner","Force a high shot through traffic","Pass into double coverage"],0,"The goalkeeper has left the low corner open."],
+      ["Your center has inside water.","Your center is open near the goal and you have a clear passing lane.",["Feed the center","Take a contested shot","Swim away and reset"],0,"The center has inside position and a clear lane."],
+      ["The defense overloads your side.","Two defenders close in while your weak-side teammate is open.",["Hold the ball","Pass quickly to the open wing","Shoot through both defenders"],1,"A quick pass makes the defense travel."],
+      ["Three seconds remain.","You have a clear shot, but no time for another pass.",["Take the shot now","Pass to a covered teammate","Wait for a better look"],0,"Take the available shot before time expires."]
+    ];
+    let round=0,score=0,streak=0,best=0,answered=false;
+    const $=s=>document.querySelector(s), options=$("#options");
+    function show(){
+      answered=false;const [title,desc,choices]=plays[round];
+      $("#round").textContent=`SITUATION ${round+1} OF ${plays.length}`;
+      $("#title").textContent=title;$("#description").textContent=desc;$("#feedback").textContent="Choose your play.";
+      $("#next").hidden=true;options.replaceChildren();
+      choices.forEach((text,i)=>{const b=document.createElement("button");b.textContent=text;b.onclick=()=>answer(i);options.append(b)});
+    }
+    function answer(i){
+      if(answered)return;      answered=true;const correct=i===plays[round][3];
+      [...options.children].forEach((b,n)=>{b.disabled=true;if(n===plays[round][3])b.classList.add("correct");if(n===i&&!correct)b.classList.add("wrong")});
+      if(correct){score+=100;best=Math.max(best,++streak);$("#feedback").textContent=`Correct! ${plays[round][4]}`}else{streak=0;$("#feedback").textContent=`Not the strongest play. ${plays[round][4]}`}
+      $("#score").textContent=score;$("#streak").textContent=best;$("#next").textContent=round===plays.length-1?"See results":"Next situation →";$("#next").hidden=false;
+    }
+    $("#next").onclick=()=>{if(round<plays.length-1){round++;show()}else{$("#title").textContent="Final whistle!";$("#description").textContent=`You made ${score/100} strong reads out of ${plays.length}.`;$("#round").textContent="GAME COMPLETE";options.replaceChildren();$("#feedback").textContent=`Final score: ${score} · Best streak: ${best}`;$("#next").hidden=true}};
+    $("#reset").onclick=()=>{round=score=streak=best=0;$("#score").textContent=$("#streak").textContent=0;show()};show();
+  </script>
+</body>
+</html>

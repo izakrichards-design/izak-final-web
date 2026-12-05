@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-labelledby="title desc">
+  <title id="title">Water polo player in the pool</title>
+  <desc id="desc">Original flat illustration of a water polo player rising from turquoise water to reach a striped ball.</desc>
+  <rect width="800" height="560" fill="#a7ded7"/>
+  <path d="M0 335c65-33 113-33 180 0s116 33 183 0 118-33 184 0 116 33 253 0v225H0z" fill="#0c8190"/>
+  <path d="M0 386c70-29 122-29 190 0s120 29 188 0 120-29 189 0 127 29 233 0v174H0z" fill="#07596f"/>
+  <path d="M0 345c62-21 118-21 181 0m47 0c62-21 119-21 181 0m49 0c62-21 118-21 181 0m49 0c43-15 76-18 112-10" fill="none" stroke="#e4f6e8" stroke-linecap="round" stroke-width="8" opacity=".8"/>
+  <path d="M178 437c54-21 105-21 161 0m63 0c54-21 105-21 162 0m59 0c42-15 76-18 115-10M30 484c54-20 100-20 150 0m50 0c53-20 100-20 151 0m50 0c53-20 100-20 150 0" fill="none" stroke="#62b9b2" stroke-linecap="round" stroke-width="7" opacity=".9"/>
+  <ellipse cx="371" cy="339" rx="136" ry="38" fill="#f3a955" opacity=".38"/>
+  <path d="M299 340c-2-49 10-85 30-119 18-31 45-46 78-43 37 4 57 38 51 77l-13 84z" fill="#f1a779"/>
+  <path d="M326 247c-34 25-64 56-94 79-19 15-37 14-50 0-13-15-9-33 7-46l113-101 52 34z" fill="#f1a779"/>
+  <path d="M463 245c34-32 58-66 80-105 9-16 29-19 42-9 12 9 14 25 6 39l-61 113c-13 24-37 31-59 18l-44-26z" fill="#f1a779"/>
+  <path d="M309 242c13-41 37-77 74-89 23-8 44 0 61 19-30 20-47 55-51 93z" fill="#143a53"/>
+  <path d="M309 269c41 18 98 18 148 2l-12 69H297z" fill="#f5f0d7"/>
+  <path d="M301 291c40 15 98 15 151-1l-4 22c-46 14-99 14-150 0z" fill="#dd6b55"/>
+  <path d="M345 183c-2-25 16-47 40-48 21-1 39 15 40 37-18-11-40-7-55 7-8 8-16 12-25 13z" fill="#17344a"/>
+  <path d="M425 178c15 1 27 12 27 27-1 15-14 26-29 25l-32-3 5-43z" fill="#f1a779"/>
+  <circle cx="437" cy="196" r="3" fill="#17344a"/>
+  <path d="M398 252c-4-40 8-81 41-112 12-11 28-8 34 3 6 10 2 22-6 31-19 20-26 46-23 75z" fill="#17344a"/>
+  <circle cx="510" cy="99" r="46" fill="#f6f0dc"/>
+  <path d="M476 67c18 4 32 19 35 39 1 10-2 21-8 29m31-80c-12 12-18 28-16 44 2 18 13 32 28 39m-70-65c18 1 36-8 47-22m-40 74c11-10 27-15 43-12" fill="none" stroke="#df674f" stroke-linecap="round" stroke-width="8"/>
+  <circle cx="510" cy="99" r="46" fill="none" stroke="#e8e1c8" stroke-width="3"/>
+  <path d="M116 119h86m-61 24h61m392 201h83m-50 23h50" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="5" opacity=".5"/>
+  <circle cx="674" cy="139" r="7" fill="#fff" opacity=".7"/>
+  <circle cx="704" cy="168" r="4" fill="#fff" opacity=".55"/>
+  <circle cx="100" cy="244" r="5" fill="#fff" opacity=".7"/>
+</svg>
